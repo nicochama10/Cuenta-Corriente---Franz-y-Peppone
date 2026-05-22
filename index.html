@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Franz y Peppone — Cuenta Corriente Empresarial</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --cream: #ede8dc;
+    --gold: #c9a84c;
+    --dark-gold: #a07830;
+    --mid: #3a3530;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 80px;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 40%, #2a2015 0%, var(--black) 70%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 40px,
+        rgba(201,168,76,0.03) 40px,
+        rgba(201,168,76,0.03) 41px
+      );
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 50% at 50% 100%, rgba(201,168,76,0.08), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 6px 20px;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .logo-wrap {
+    background: transparent;
+    padding: 28px 40px 22px;
+    border-radius: 4px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.7);
+    animation: fadeDown 0.9s ease both 0.1s;
+  }
+
+  .logo-wrap img {
+    width: 280px;
+    max-width: 80vw;
+    display: block;
+    background: transparent;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 6vw, 54px);
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.15;
+    color: var(--white);
+    animation: fadeDown 1s ease both 0.2s;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .hero-sub {
+    font-size: clamp(14px, 2.5vw, 18px);
+    color: rgba(245,240,232,0.65);
+    text-align: center;
+    margin-top: 18px;
+    max-width: 560px;
+    line-height: 1.7;
+    animation: fadeDown 1.1s ease both 0.3s;
+  }
+
+  .divider-gold {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 36px auto;
+    animation: fadeDown 1.2s ease both 0.35s;
+  }
+
+  /* ── PROPUESTA ── */
+  .section {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 700;
+    text-align: center;
+    color: var(--white);
+    margin-bottom: 50px;
+    line-height: 1.3;
+  }
+
+  /* ── CARDS BENEFICIOS ── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 2px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.25);
+  }
+
+  .benefit-card {
+    background: #141210;
+    padding: 36px 28px;
+    transition: background 0.3s;
+  }
+
+  .benefit-card:hover { background: #1e1b17; }
+
+  .benefit-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .benefit-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .benefit-card p {
+    font-size: 13.5px;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.75;
+  }
+
+  /* ── CÓMO FUNCIONA ── */
+  .steps-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-wrap::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    background: var(--black);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-body h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .step-body p {
+    font-size: 13.5px;
+    color: rgba(245,240,232,0.65);
+    line-height: 1.7;
+  }
+
+  /* ── MAPA DE LOCALES ── */
+  .locations-section {
+    background: #0e0c0a;
+    padding: 80px 20px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .locations-inner { max-width: 900px; margin: 0 auto; }
+
+  .city-block {
+    margin-bottom: 40px;
+  }
+
+  .city-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .city-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .city-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(201,168,76,0.2);
+  }
+
+  .city-count {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: rgba(201,168,76,0.5);
+    letter-spacing: 1px;
+  }
+
+  .venues-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+  }
+
+  .venues-list li {
+    background: #17140f;
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 14px 18px;
+    border-left: 3px solid rgba(201,168,76,0.3);
+  }
+
+  .venue-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .venue-addr {
+    font-size: 12px;
+    color: rgba(245,240,232,0.45);
+    line-height: 1.5;
+  }
+
+  /* ── TOTAL COUNTER ── */
+  .total-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--dark-gold) 100%);
+    padding: 28px 20px;
+    text-align: center;
+  }
+
+  .total-banner p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--black);
+    font-weight: 700;
+  }
+
+  .total-banner strong {
+    font-size: clamp(30px, 6vw, 50px);
+    display: block;
+    line-height: 1.1;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 90px 20px;
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 900;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .cta-section h2 em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .cta-section p {
+    font-size: 15px;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 42px;
+    line-height: 1.8;
+  }
+
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    background: #25D366;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    border-radius: 2px;
+    box-shadow: 0 4px 30px rgba(37,211,102,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .wa-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(37,211,102,0.5);
+  }
+
+  .wa-btn svg {
+    width: 24px; height: 24px; flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 30px 20px;
+    text-align: center;
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+
+  footer span { color: rgba(201,168,76,0.5); margin: 0 12px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    .steps-wrap::before { left: 27px; }
+    .logo-wrap {
+  padding: 0;
+  margin-bottom: 40px;
+  background: transparent;
+  box-shadow: none;
+}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Solución Empresarial · Desde 1989</div>
+
+  <div class="logo-wrap">
+    <img src="logo.jpg" alt="Franz y Peppone">
+  </div>
+
+  <h1>Bienvenido a nuestra<br><span>Cuenta Corriente</span></h1>
+  <p class="hero-sub">
+    Una solución diseñada para empresas que quieren gestionar sus consumos gastronómicos de forma simple, ordenada y profesional.
+  </p>
+  <div class="divider-gold"></div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="section">
+  <p class="section-label">Por qué elegirnos</p>
+  <h2 class="section-title">Una cuenta que trabaja<br>para su empresa</h2>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <span class="benefit-icon">🍽️</span>
+      <h3>Vouchers de consumo</h3>
+      <p>Sus colaboradores desayunan, almuerzan o cenan en cualquiera de nuestros locales usando vouchers simples y controlados.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">📄</span>
+      <h3>Factura "A" mensual</h3>
+      <p>Emitimos una única Factura A al mes con el detalle de todos los consumos realizados. Ideal para empresas con IVA.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">📍</span>
+      <h3>Patagonia y más</h3>
+      <p>Más de 25 puntos de venta activos en Neuquén, Río Negro, Chubut y Santa Cruz para cubrir a su personal donde esté.</p>
+    </div>
+    <div class="benefit-card">
+      <span class="benefit-icon">⚡</span>
+      <h3>Sin efectivo</h3>
+      <p>Elimine el reembolso de gastos, el manejo de efectivo y el control manual. Todo centralizado en una sola cuenta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="section" style="padding-top: 0;">
+  <p class="section-label">El proceso</p>
+  <h2 class="section-title">¿Cómo funciona?</h2>
+
+  <div class="steps-wrap">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Apertura de cuenta corriente</h3>
+        <p>Contactanos para abrir la cuenta a nombre de su empresa. El proceso es rápido y sin papelería compleja.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Entrega de vouchers de consumo</h3>
+        <p>Le proporcionamos vouchers personalizados para distribuir entre su equipo. Cada voucher tiene su nombre o número de empresa.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Consumo en cualquier local</h3>
+        <p>Sus empleados presentan el voucher en cualquiera de nuestros establecimientos adheridos y disfrutan de su comida.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Factura A a fin de mes</h3>
+        <p>Al cierre de cada mes emitimos la Factura A correspondiente con el detalle de todos los consumos del período.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALES -->
+<section class="locations-section">
+  <div class="locations-inner">
+    <p class="section-label" style="text-align:center;">Red de establecimientos</p>
+    <h2 class="section-title" style="text-align:center; margin-bottom:50px;">Nuestros puntos de venta</h2>
+
+    <!-- Neuquén -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Neuquén</span>
+        <div class="city-line"></div>
+        <span class="city-count">6 locales</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Franz y Peppone Centro</div>
+          <div class="venue-addr">Almte. Brown 434, Neuquén</div>
+        </li>
+        <li>
+          <div class="venue-name">Franz y Peppone Express</div>
+          <div class="venue-addr">San Martín 1600, Neuquén</div>
+        </li>
+        <li>
+          <div class="venue-name">Patio de Franz</div>
+          <div class="venue-addr">Av. Argentina 344, Neuquén</div>
+        </li>
+        <li>
+          <div class="venue-name">Franz y Peppone — Paseo de la Patagonia</div>
+          <div class="venue-addr">Antártida Argentina 1111 Local 4013, Neuquén</div>
+        </li>
+        <li>
+          <div class="venue-name">Like Pastas — Paseo de la Patagonia</div>
+          <div class="venue-addr">Antártida Argentina 1111, Neuquén</div>
+        </li>
+        <li>
+          <div class="venue-name">Franz y Peppone Pomona</div>
+          <div class="venue-addr">Pomona 2165, Neuquén</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Añelo -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Añelo</span>
+        <div class="city-line"></div>
+        <span class="city-count">2 locales</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Franz y Peppone</div>
+          <div class="venue-addr">Av. 01 s/n entre Intendente Tanuz y calle 13, Añelo</div>
+        </li>
+        <li>
+          <div class="venue-name">Milanesas y Cía</div>
+          <div class="venue-addr">Cacique Baigorrita 7, Lote 5, Mza 25, Añelo</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Rincón de los Sauces -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Rincón de los Sauces</span>
+        <div class="city-line"></div>
+        <span class="city-count">2 locales</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Las Moras</div>
+          <div class="venue-addr">Primeros Pobladores Este, Rincón de los Sauces</div>
+        </li>
+        <li>
+          <div class="venue-name">Land Express</div>
+          <div class="venue-addr">Av. Gregorio Alvarez y Av. San Martín, Rincón de los Sauces</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Centenario -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Centenario</span>
+        <div class="city-line"></div>
+        <span class="city-count">1 local</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Franz y Peppone</div>
+          <div class="venue-addr">Gral. San Martín 350, Centenario, Neuquén</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Cinco Saltos -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Cinco Saltos</span>
+        <div class="city-line"></div>
+        <span class="city-count">1 local</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Franz y Peppone</div>
+          <div class="venue-addr">Brentana y San Lorenzo, Cinco Saltos</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Fernández Oro -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Fernández Oro</span>
+        <div class="city-line"></div>
+        <span class="city-count">1 local</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Franz y Peppone</div>
+          <div class="venue-addr">9 de Julio 227, General Fernández Oro</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Bariloche -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Bariloche</span>
+        <div class="city-line"></div>
+        <span class="city-count">1 local</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Domador</div>
+          <div class="venue-addr">Diagonal Capraro 1415 (esq. Roque Sáenz Peña), Bariloche</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Comodoro Rivadavia -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Comodoro Rivadavia</span>
+        <div class="city-line"></div>
+        <span class="city-count">8 puntos de venta</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">Patio Food Hall</div>
+          <div class="venue-addr">San Martín 100, Comodoro Rivadavia, Chubut</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Río Gallegos -->
+    <div class="city-block">
+      <div class="city-header">
+        <span class="city-name">Río Gallegos</span>
+        <div class="city-line"></div>
+        <span class="city-count">6 puntos de venta</span>
+      </div>
+      <ul class="venues-list">
+        <li>
+          <div class="venue-name">MOMA Food Hall</div>
+          <div class="venue-addr">España 85, Río Gallegos, Santa Cruz</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOTAL BANNER -->
+<div class="total-banner">
+  <p>
+    <strong>+25 puntos de venta</strong>
+    en toda la Patagonia Argentina
+  </p>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <h2>¿Listo para darle una <em>solución real</em><br>a su empresa?</h2>
+  <p>Escribanos por WhatsApp y en minutos le explicamos cómo abrir su cuenta corriente con vouchers de consumo y empezar a facturar de forma profesional.</p>
+
+  <a href="https://wa.me/message/Q6CG5SLFK33XE1" target="_blank" rel="noopener" class="wa-btn">
+    <!-- WhatsApp SVG -->
+    <svg viewBox="0 0 32 32" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16.003 2C8.28 2 2 8.28 2 16.003c0 2.47.648 4.786 1.776 6.79L2 30l7.41-1.744A13.935 13.935 0 0 0 16.003 30C23.72 30 30 23.72 30 16.003 30 8.28 23.72 2 16.003 2zm0 25.405a11.384 11.384 0 0 1-5.81-1.59l-.416-.247-4.397 1.035 1.058-4.285-.272-.44a11.38 11.38 0 0 1-1.757-6.075c0-6.295 5.12-11.408 11.594-11.408 6.474 0 11.594 5.113 11.594 11.408 0 6.296-5.12 11.602-11.594 11.602zm6.345-8.536c-.347-.174-2.054-1.013-2.374-1.13-.32-.115-.553-.173-.787.174-.233.347-.902 1.13-1.107 1.362-.203.232-.408.26-.755.086-.348-.174-1.47-.542-2.8-1.727-1.034-.923-1.732-2.063-1.935-2.41-.203-.347-.022-.534.153-.707.157-.154.348-.406.522-.61.174-.202.232-.347.348-.578.116-.232.058-.434-.029-.608-.087-.173-.787-1.897-1.078-2.598-.283-.683-.572-.59-.787-.6-.204-.008-.436-.01-.67-.01s-.61.087-.93.434c-.32.347-1.22 1.19-1.22 2.904s1.249 3.368 1.423 3.6c.174.23 2.458 3.753 5.958 5.264.833.36 1.483.576 1.99.737.835.266 1.596.228 2.197.138.67-.1 2.054-.84 2.345-1.65.29-.81.29-1.504.203-1.65-.087-.145-.32-.23-.668-.405z"/>
+    </svg>
+    Consultar por WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  Franz y Peppone <span>·</span> Desde 1989 <span>·</span> Patagonia Argentina
+</footer>
+
+</body>
+</html>
